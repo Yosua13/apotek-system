@@ -1,0 +1,26 @@
+---
+name: Bug Report
+about: Laporkan kesalahan fungsional atau regresi pada frontend/backend
+title: "[BUG][area] deskripsi singkat masalah"
+labels: ["bug"]
+assignees: ""
+---
+
+## Ringkasan Masalah
+Jelaskan perilaku salah yang terjadi dan alur bisnis (A–E) yang terdampak.
+
+## Langkah Reproduksi
+1. Login sebagai peran: ...
+2. Buka halaman / panggil endpoint: ...
+3. Lakukan aksi: ...
+4. Hasil aktual: ...
+
+## Perilaku yang Diharapkan
+...
+
+## Lingkungan
+- Peran / Perangkat: ...
+- Versi Go / Node / Browser: ...
+- `request_id` (jika error API): ...
+
+> Pastikan tidak menyertakan cookie sesi, password, API key, atau data pribadi pelanggan asli pada laporan ini.
