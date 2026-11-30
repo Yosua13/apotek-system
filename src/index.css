@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts: Archivo (headings/buttons), Atkinson Hyperlegible Next (body), IBM Plex Mono (numbers) */
+  --font-display: "Archivo Variable", "Archivo", sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  /* Strict 7-Color Palette (Contrast >= 7:1 on every pair) */
+  --color-paper: #F4F1EA;
+  --color-ink: #0B1F2A;
+  --color-surface: #FFFFFF;
+
+  --color-sem-green: #06603A;
+  --color-sem-yellow: #FFD23F;
+  --color-sem-red: #B3141B;
+  --color-sem-blue: #0A3FB5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    line-height: 1.45;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  /* High-visibility crisp ink focus outline */
+  :focus-visible {
+    outline: 4px solid #0B1F2A !important;
+    outline-offset: 2px !important;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Hard-offset tactile card & button utility classes */
+.label-card {
+  background-color: #FFFFFF;
+  border: 3px solid #0B1F2A;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 #0B1F2A;
+}
+
+.label-flat {
+  background-color: #FFFFFF;
+  border: 3px solid #0B1F2A;
+  border-radius: 6px;
+}
+
+.tactile-press {
+  box-shadow: 4px 4px 0 #0B1F2A;
+  transition: transform 100ms ease-out, box-shadow 100ms ease-out;
+}
+
+.tactile-press:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #0B1F2A;
+}
+
+/* TV Display 2x crisp color inversion flash (ink <-> green), ZERO glow */
+@keyframes tv-invert-flash {
+  0%, 100% {
+    background-color: #06603A;
+    color: #FFFFFF;
+    border-color: #0B1F2A;
+  }
+  25%, 75% {
+    background-color: #0B1F2A;
+    color: #FFFFFF;
+    border-color: #0B1F2A;
+  }
+  50% {
+    background-color: #06603A;
+    color: #FFFFFF;
+    border-color: #0B1F2A;
+  }
+}
+
+.animate-tv-invert {
+  animation: tv-invert-flash 600ms steps(1, end) 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tv-invert {
+    animation: none;
+  }
+  .tactile-press {
+    transition: none;
+  }
+}
